@@ -1,0 +1,74 @@
+// ==========================================================================
+// MIXINS
+// ==========================================================================
+@use 'variables' as *;
+
+// Responsive — mobile first
+@mixin respond-to($bp) {
+  @if $bp == sm {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $bp == md {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $bp == lg {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $bp == xl {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}
+
+// Centrado flex
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Transición estándar
+@mixin transition($props: all) {
+  transition: $props $transition-base;
+}
+
+// Contenedor con ancho máximo
+@mixin container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: $space-sm;
+
+  @include respond-to(lg) {
+    padding-inline: $space-md;
+  }
+}
+
+// Sello hexagonal — elemento distintivo del sitio
+@mixin sello($size: 56px, $bg: $color-gold) {
+  width: $size;
+  height: $size * 0.87;
+  background: $bg;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  @include flex-center;
+}
+
+// Texto eyebrow / etiqueta pequeña en mayúsculas
+@mixin eyebrow {
+  font-family: $font-body;
+  font-size: $fs-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+// Reduce motion — accesibilidad
+@mixin respect-motion {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

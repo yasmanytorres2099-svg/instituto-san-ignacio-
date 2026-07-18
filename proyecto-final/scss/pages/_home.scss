@@ -1,0 +1,41 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// PÁGINA: INICIO
+// ==========================================================================
+
+.pilares {
+  .tarjeta {
+    text-align: left;
+  }
+}
+
+.franja-cta {
+  background: $color-ink;
+  color: $color-white;
+  padding-block: $space-lg;
+  text-align: center;
+
+  h2 {
+    color: $color-white;
+  }
+
+  p {
+    color: rgba($color-white, 0.78);
+    max-width: 50ch;
+    margin-inline: auto;
+    margin-bottom: $space-md;
+  }
+}
+
+.testimonios-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

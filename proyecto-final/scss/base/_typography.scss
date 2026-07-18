@@ -1,0 +1,41 @@
+// ==========================================================================
+// TIPOGRAFÍA
+// ==========================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+h1 { font-size: $fs-xxl; font-weight: 600; }
+h2 { font-size: $fs-xl; font-weight: 600; }
+h3 { font-size: $fs-lg; font-weight: 600; }
+h4 { font-size: $fs-md; font-weight: 600; }
+
+p {
+  font-size: $fs-base;
+  color: $color-graphite;
+
+  & + p {
+    margin-top: $space-sm;
+  }
+}
+
+.lead {
+  font-size: $fs-md;
+  color: rgba($color-graphite, 0.85);
+}
+
+.eyebrow {
+  @include eyebrow;
+  color: $color-forest;
+  display: block;
+  margin-bottom: $space-xs;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    background: $color-gold;
+    margin-right: $space-xs;
+    vertical-align: middle;
+  }
+}

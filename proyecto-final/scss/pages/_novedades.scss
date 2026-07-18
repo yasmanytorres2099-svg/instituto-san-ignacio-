@@ -1,0 +1,44 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// PÁGINA: NOVEDADES
+// ==========================================================================
+
+.novedades-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.filtro-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: $space-md;
+
+  button {
+    @extend %btn-base;
+    background: $color-white;
+    border-color: $color-line;
+    color: $color-graphite;
+    font-size: $fs-xs;
+    padding: 0.5rem 1.1rem;
+
+    &.activo,
+    &:hover {
+      background: $color-forest;
+      border-color: $color-forest;
+      color: $color-white;
+    }
+  }
+}

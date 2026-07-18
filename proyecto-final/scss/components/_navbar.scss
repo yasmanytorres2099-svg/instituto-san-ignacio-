@@ -1,0 +1,119 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// NAVBAR
+// ==========================================================================
+
+.navbar-institucional {
+  position: sticky;
+  top: 0;
+  z-index: $z-nav;
+  background: $color-ink;
+  padding-block: 0.9rem;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
+
+  .container-nav {
+    @include container;
+    @include flex-between;
+  }
+
+  .marca {
+    @include flex-center;
+    gap: $space-xs;
+    color: $color-white;
+    font-family: $font-display;
+    font-size: $fs-md;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+
+    .sello-mini {
+      @include sello(30px, $color-gold);
+      flex-shrink: 0;
+    }
+  }
+
+  // Sobreescribimos el toggler de Bootstrap
+  .navbar-toggler {
+    border: 1px solid rgba($color-white, 0.35);
+    padding: 0.4rem 0.6rem;
+    border-radius: $radius-sm;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($color-gold, 0.4);
+    }
+
+    .navbar-toggler-icon {
+      width: 1.3em;
+      height: 1.3em;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F6F3EC' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+  }
+
+  .nav-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: $space-sm;
+
+    @include respond-to(lg) {
+      flex-direction: row;
+      align-items: center;
+      gap: $space-md;
+      margin-top: 0;
+    }
+  }
+
+  .nav-link-item {
+    color: rgba($color-white, 0.82);
+    font-size: $fs-sm;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 0.25rem;
+    position: relative;
+    @include transition(color);
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.25rem;
+      bottom: 0.15rem;
+      width: 0;
+      height: 2px;
+      background: $color-gold;
+      @include transition(width);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+
+      &::after {
+        width: calc(100% - 0.5rem);
+      }
+    }
+
+    &.activo {
+      color: $color-gold;
+    }
+  }
+
+  .btn-nav-cta {
+    @extend %btn-base;
+    background: $color-gold;
+    border-color: $color-gold;
+    color: $color-ink;
+    margin-top: $space-xs;
+    align-self: flex-start;
+
+    @include respond-to(lg) {
+      margin-top: 0;
+    }
+
+    &:hover {
+      background: darken($color-gold, 8%);
+      border-color: darken($color-gold, 8%);
+    }
+  }
+}

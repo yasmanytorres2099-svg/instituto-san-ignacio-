@@ -1,0 +1,111 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// HERO
+// ==========================================================================
+
+.hero {
+  background: linear-gradient(160deg, $color-ink 0%, #223257 100%);
+  color: $color-white;
+  padding-block: $space-xl $space-lg;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba($color-gold, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($color-gold, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+  }
+
+  .container-hero {
+    @include container;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    align-items: flex-start;
+
+    @include respond-to(lg) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .hero-texto {
+    max-width: 620px;
+    animation: entrar-desde-abajo 0.9s ease both;
+    @include respect-motion;
+  }
+
+  h1 {
+    color: $color-white;
+    font-size: $fs-xl;
+    margin-bottom: $space-sm;
+
+    @include respond-to(md) {
+      font-size: $fs-xxl;
+    }
+
+    em {
+      font-style: normal;
+      color: $color-gold;
+    }
+  }
+
+  .hero-lead {
+    color: rgba($color-white, 0.82);
+    font-size: $fs-md;
+    max-width: 46ch;
+    margin-bottom: $space-md;
+  }
+
+  .hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+  }
+
+  .hero-visual {
+    @include flex-center;
+    animation: entrar-desde-abajo 0.9s ease 0.15s both;
+    @include respect-motion;
+  }
+}
+
+.hero-secundario {
+  background: $color-ink;
+  color: $color-white;
+  padding-block: $space-lg $space-md;
+  text-align: center;
+
+  h1 {
+    color: $color-white;
+  }
+
+  .hero-secundario-lead {
+    color: rgba($color-white, 0.75);
+    max-width: 60ch;
+    margin-inline: auto;
+    margin-top: $space-xs;
+  }
+}
+
+@keyframes entrar-desde-abajo {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,53 @@
+// ==========================================================================
+// PLACEHOLDERS — para @extend
+// ==========================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: 0.75rem 1.75rem;
+  font-family: $font-body;
+  font-weight: 600;
+  font-size: $fs-sm;
+  letter-spacing: 0.02em;
+  border-radius: $radius-sm;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  @include transition(all);
+}
+
+%card-base {
+  background: $color-white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-soft;
+  @include transition(transform, box-shadow);
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+%section-title {
+  font-family: $font-display;
+  font-size: $fs-xl;
+  font-weight: 600;
+  color: $color-ink;
+  line-height: 1.15;
+
+  @include respond-to(md) {
+    font-size: $fs-xxl;
+  }
+}
+
+%divider-gold {
+  width: 64px;
+  height: 3px;
+  background: $color-gold;
+  border: none;
+  margin: $space-sm 0;
+}

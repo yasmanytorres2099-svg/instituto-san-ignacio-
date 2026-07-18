@@ -1,0 +1,52 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// PÁGINA: CONTACTO
+// ==========================================================================
+
+.contacto-grid {
+  display: grid;
+  gap: $space-lg;
+  grid-template-columns: 1fr;
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contacto-info {
+  .item-contacto {
+    display: flex;
+    gap: $space-sm;
+    align-items: flex-start;
+    margin-bottom: $space-md;
+
+    .sello-marcador {
+      font-size: $fs-sm;
+    }
+
+    h4 {
+      font-size: $fs-sm;
+      margin-bottom: 0.2rem;
+    }
+
+    p, a {
+      font-size: $fs-sm;
+      color: rgba($color-graphite, 0.85);
+    }
+  }
+}
+
+.form-contacto {
+  background: $color-white;
+  padding: $space-md;
+  border-radius: $radius-md;
+  box-shadow: $shadow-soft;
+
+  .campo {
+    margin-bottom: $space-sm;
+  }
+}

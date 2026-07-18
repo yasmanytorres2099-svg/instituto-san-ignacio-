@@ -1,0 +1,74 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// BOOTSTRAP OVERRIDES
+// Quitamos la identidad genérica del framework y la reemplazamos
+// por la paleta y tipografía propias del instituto.
+// ==========================================================================
+
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: #{$color-line};
+  --bs-accordion-btn-focus-border-color: #{$color-gold};
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba($color-gold, 0.25);
+  --bs-accordion-active-bg: #{rgba($color-forest, 0.06)};
+  --bs-accordion-active-color: #{$color-ink};
+
+  .accordion-button {
+    font-family: $font-display;
+    font-weight: 600;
+    color: $color-ink;
+
+    &::after {
+      filter: sepia(1) saturate(2) hue-rotate(0deg);
+    }
+  }
+}
+
+.form-control,
+.form-select {
+  border-color: $color-line;
+  border-radius: $radius-sm;
+  padding: 0.65rem 0.9rem;
+
+  &:focus {
+    border-color: $color-forest;
+    box-shadow: 0 0 0 3px rgba($color-forest, 0.15);
+  }
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: $fs-sm;
+  color: $color-ink;
+}
+
+.badge {
+  background: $color-gold !important;
+  color: $color-ink;
+  font-weight: 600;
+  border-radius: $radius-sm;
+}
+
+.breadcrumb {
+  --bs-breadcrumb-divider-color: #{rgba($color-graphite, 0.4)};
+
+  a {
+    color: $color-forest;
+  }
+}
+
+.modal-content {
+  border-radius: $radius-md;
+  border: none;
+}
+
+// Mapa embebido — evitamos el iframe "pelado"
+.mapa-institucional {
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+  border: 4px solid $color-white;
+}

@@ -1,0 +1,75 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// TARJETAS
+// ==========================================================================
+
+.tarjeta {
+  @extend %card-base;
+  padding: $space-md;
+  height: 100%;
+
+  .tarjeta-sello {
+    @include sello(52px, rgba($color-gold, 0.15));
+    color: $color-gold;
+    font-size: $fs-md;
+    margin-bottom: $space-sm;
+  }
+
+  h3 {
+    font-size: $fs-md;
+    margin-bottom: $space-xs;
+  }
+
+  p {
+    font-size: $fs-sm;
+    color: rgba($color-graphite, 0.85);
+  }
+}
+
+.tarjeta-novedad {
+  @extend %card-base;
+  overflow: hidden;
+
+  .tarjeta-novedad-img {
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, $color-ink, $color-forest);
+    @include flex-center;
+    color: rgba($color-white, 0.5);
+  }
+
+  .tarjeta-novedad-contenido {
+    padding: $space-sm $space-md $space-md;
+  }
+
+  .tarjeta-novedad-fecha {
+    @include eyebrow;
+    color: $color-gold;
+  }
+}
+
+.tarjeta-testimonio {
+  @extend %card-base;
+  padding: $space-md;
+  border-left: 4px solid $color-gold;
+  box-shadow: none;
+  background: rgba($color-white, 0.6);
+
+  &:hover {
+    transform: none;
+    box-shadow: $shadow-soft;
+  }
+
+  p {
+    font-style: italic;
+    color: $color-ink;
+  }
+
+  footer {
+    margin-top: $space-sm;
+    @include eyebrow;
+    color: $color-forest;
+  }
+}

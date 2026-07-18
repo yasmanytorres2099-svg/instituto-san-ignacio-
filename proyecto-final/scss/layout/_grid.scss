@@ -1,0 +1,94 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// GRID / SECCIONES
+// ==========================================================================
+
+.seccion {
+  padding-block: $space-lg;
+
+  @include respond-to(lg) {
+    padding-block: $space-xl;
+  }
+
+  &--alterna {
+    background: rgba($color-ink, 0.03);
+  }
+}
+
+.contenedor {
+  @include container;
+}
+
+.encabezado-seccion {
+  max-width: 640px;
+  margin-bottom: $space-lg;
+
+  h2 {
+    @extend %section-title;
+  }
+
+  hr {
+    @extend %divider-gold;
+  }
+}
+
+.grid-auto {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &--dos {
+    @include respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-to(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &--cuatro {
+    @include respond-to(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.franja-stats {
+  background: $color-forest;
+  color: $color-white;
+  padding-block: $space-md;
+
+  .contenedor {
+    display: grid;
+    gap: $space-md;
+    grid-template-columns: repeat(2, 1fr);
+    text-align: center;
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat-numero {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    color: $color-gold;
+    display: block;
+  }
+
+  .stat-label {
+    @include eyebrow;
+    color: rgba($color-white, 0.75);
+  }
+}

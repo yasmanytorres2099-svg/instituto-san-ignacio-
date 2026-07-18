@@ -1,0 +1,72 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// PÁGINA: NOSOTROS
+// ==========================================================================
+
+.historia-linea {
+  border-left: 2px solid $color-line;
+  padding-left: $space-md;
+  margin-left: $space-xs;
+
+  .hito {
+    position: relative;
+    padding-bottom: $space-lg;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: calc(-#{$space-md} - 5px);
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $color-gold;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    .hito-anio {
+      @include eyebrow;
+      color: $color-forest;
+    }
+  }
+}
+
+.equipo-grid {
+  .tarjeta {
+    text-align: center;
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $color-forest, $color-ink);
+      margin-inline: auto;
+      margin-bottom: $space-sm;
+      @include flex-center;
+      color: rgba($color-white, 0.7);
+      font-family: $font-display;
+      font-size: $fs-md;
+    }
+  }
+}
+
+.valores-lista {
+  display: grid;
+  gap: $space-sm;
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  li {
+    display: flex;
+    gap: $space-sm;
+    align-items: flex-start;
+  }
+}

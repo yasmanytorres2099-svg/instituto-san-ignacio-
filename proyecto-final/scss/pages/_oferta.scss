@@ -1,0 +1,65 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// PÁGINA: OFERTA EDUCATIVA
+// ==========================================================================
+
+.nivel-tarjeta {
+  @extend %card-base;
+  display: flex;
+  flex-direction: column;
+  padding: $space-md;
+  border-top: 4px solid $color-gold;
+
+  h3 {
+    margin-bottom: $space-xs;
+  }
+
+  ul {
+    margin-top: $space-sm;
+
+    li {
+      padding-left: 1.4rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+      font-size: $fs-sm;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: $color-forest;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.tabla-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  background: $color-white;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+
+  th, td {
+    padding: 0.9rem 1.1rem;
+    text-align: left;
+    font-size: $fs-sm;
+    border-bottom: 1px solid $color-line;
+  }
+
+  th {
+    background: $color-ink;
+    color: $color-white;
+    font-family: $font-display;
+    font-weight: 600;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}

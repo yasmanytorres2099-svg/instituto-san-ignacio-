@@ -1,0 +1,52 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// BOTONES
+// ==========================================================================
+
+.btn-primario {
+  @extend %btn-base;
+  background: $color-forest;
+  border-color: $color-forest;
+  color: $color-white;
+
+  &:hover,
+  &:focus-visible {
+    background: darken($color-forest, 8%);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-secundario {
+  @extend %btn-base;
+  background: transparent;
+  border-color: $color-ink;
+  color: $color-ink;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-ink;
+    color: $color-white;
+  }
+}
+
+.btn-dorado {
+  @extend %btn-base;
+  background: $color-gold;
+  border-color: $color-gold;
+  color: $color-ink;
+
+  &:hover,
+  &:focus-visible {
+    background: darken($color-gold, 8%);
+    transform: translateY(-2px);
+  }
+}
+
+// Sobreescritura de .btn de Bootstrap para que herede la identidad
+.btn {
+  border-radius: $radius-sm;
+  font-weight: 600;
+}

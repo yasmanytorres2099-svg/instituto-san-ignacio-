@@ -1,0 +1,31 @@
+// ==========================================================================
+// MAIN.SCSS — Instituto San Ignacio
+// Punto de entrada: importa todos los partials en orden de cascada
+// Compilar con: sass scss/main.scss css/main.css --style=compressed
+// ==========================================================================
+
+// 1. Base
+@use 'base/variables' as *;
+@use 'base/mixins' as *;
+@use 'base/placeholders' as *;
+@use 'base/reset';
+@use 'base/typography';
+
+// 2. Componentes
+@use 'components/navbar';
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/sello';
+@use 'components/footer';
+@use 'components/bootstrap-overrides';
+
+// 3. Layout
+@use 'layout/hero';
+@use 'layout/grid';
+
+// 4. Páginas
+@use 'pages/home';
+@use 'pages/nosotros';
+@use 'pages/oferta';
+@use 'pages/novedades';
+@use 'pages/contacto';

@@ -1,0 +1,57 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use '../base/placeholders' as *;
+
+// ==========================================================================
+// SELLO — elemento distintivo del sitio (badge hexagonal tipo sello/diploma)
+// ==========================================================================
+
+.sello-grande {
+  @include sello(120px, $color-ink);
+  border: 3px solid $color-gold;
+  color: $color-gold;
+  font-family: $font-display;
+  font-size: $fs-lg;
+  font-weight: 700;
+  animation: aparecer-sello 0.8s ease both;
+  @include respect-motion;
+}
+
+.sello-marcador {
+  @include sello(40px, transparent);
+  border: 2px solid $color-gold;
+  color: $color-gold;
+  font-weight: 700;
+  font-size: $fs-sm;
+  flex-shrink: 0;
+}
+
+// Divisor de sección con sello centrado
+.divisor-sello {
+  @include flex-center;
+  gap: $space-sm;
+  margin-block: $space-lg;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $color-line;
+  }
+
+  .sello-mini {
+    @include sello(24px, $color-gold);
+  }
+}
+
+@keyframes aparecer-sello {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
